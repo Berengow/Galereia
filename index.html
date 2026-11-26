@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3e9">
+  <meta name="description" content="Художественная галерея Института ИГН Алтайского государственного университета.">
+  <title>Художественная галерея · АГУ · ИГН</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="paintings.js" defer></script>
+  <script src="painting-motion.js" defer></script>
+  <script src="gallery.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#collection">К коллекции</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span><span class="brand-title">АГУ · ИГН</span><span class="brand-subtitle">Художественная галерея</span></span>
+      </a>
+      <nav aria-label="Разделы сайта">
+        <a href="#collection">Коллекция</a>
+        <a href="#about">О галерее</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="intro wrap" aria-labelledby="intro-title">
+      <div class="intro-content">
+        <p class="eyebrow">Алтайский государственный университет</p>
+        <h1 id="intro-title">Художественная <em>галерея</em></h1>
+        <p class="intro-copy" id="intro-copy">Горные долины, берега рек и тихие уголки в работах художников, связанных с Барнаулом.</p>
+        <a class="intro-link" href="#collection">Смотреть картины</a>
+      </div>
+      <figure id="featured" class="featured" hidden>
+        <button id="featured-button" class="artwork-button featured-button" type="button">
+          <img id="featured-image" alt="" decoding="async" fetchpriority="high">
+          <span class="expand" aria-hidden="true"></span>
+        </button>
+        <figcaption><span id="featured-title"></span><span id="featured-credit"></span></figcaption>
+      </figure>
+    </section>
+    <section id="collection" class="wrap collection" aria-labelledby="collection-title">
+      <header class="section-heading">
+        <h2 id="collection-title">Коллекция</h2>
+        <p id="collection-label" class="collection-label">Демонстрационная подборка</p>
+      </header>
+      <div id="gallery" class="gallery"></div>
+      <p id="empty" hidden>Произведения появятся здесь после обновления подборки.</p>
+      <noscript><p>Включите JavaScript, чтобы посмотреть картины.</p></noscript>
+    </section>
+    <section id="about" class="about" aria-labelledby="about-title">
+      <div class="wrap about-inner">
+        <h2 id="about-title">О галерее</h2>
+        <div>
+          <p>Это онлайн-пространство для картин художественной галереи Института ИГН Алтайского государственного университета.</p>
+          <p id="demo-about">Пока здесь можно посмотреть демонстрационную подборку работ художников, связанных с Барнаулом. Сведения о репродукции и ссылка на источник доступны в окне просмотра.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span class="footer-brand">АГУ · ИГН</span>
+    <span>Художественная галерея · Барнаул</span>
+    <a href="#top">В начало</a>
+  </footer>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-inner">
+      <header class="viewer-header">
+        <p id="viewer-position"></p>
+        <button id="motion-toggle" class="motion-toggle" type="button" aria-controls="motion-canvas" hidden>
+          <span class="motion-symbol" aria-hidden="true"></span>
+          <span id="motion-label">Оживить картину</span>
+        </button>
+        <button id="close-viewer" class="close-viewer" type="button" aria-label="Закрыть" autofocus><span aria-hidden="true">×</span></button>
+      </header>
+      <div id="viewer-body" class="viewer-body">
+        <div class="viewer-art">
+          <div class="viewer-frame">
+            <img id="viewer-image" alt="">
+            <canvas id="motion-canvas" aria-hidden="true" hidden></canvas>
+          </div>
+        </div>
+        <div class="viewer-detail">
+          <div aria-live="polite">
+            <h2 id="viewer-title"></h2>
+            <p id="viewer-credit"></p>
+            <p id="viewer-description"></p>
+          </div>
+          <p id="motion-status" role="status"></p>
+          <p id="viewer-source-row"><a id="viewer-source" target="_blank" rel="noopener noreferrer">Источник репродукции</a></p>
+        </div>
+      </div>
+      <div id="viewer-navigation" class="viewer-navigation" aria-label="Переключение картин">
+        <button id="previous" type="button"><span class="chevron" aria-hidden="true"></span> Назад</button>
+        <button id="next" type="button">Далее <span class="chevron" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
+
+
+
+
